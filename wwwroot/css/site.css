@@ -1,0 +1,218 @@
+/* ---------------- Login Page Styling ---------------- */
+
+/* Make login page full height */
+.login-page {
+    min-height: calc(100vh - 120px); /* full viewport minus header/footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #b8e3e9 0%, #4f7c82 100%);
+    padding: 20px;
+}
+
+/* Center card */
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: # #0B2E33; /* cleaner white card for contrast */
+    border-radius: 12px;
+    padding: 30px 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    /* Hover effect for card */
+    .login-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Form controls spacing & styling */
+    .login-card .form-control {
+        margin-bottom: 20px;
+        padding: 12px 15px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+        /* Form controls focus effect */
+        .login-card .form-control:focus {
+            border-color: #008CBA;
+            box-shadow: 0 0 0 0.2rem rgba(0, 140, 186, 0.25);
+        }
+
+    /* Buttons */
+    .login-card button {
+        background-color: #008CBA;
+        color: white;
+        font-weight: 600;
+        padding: 12px;
+        border-radius: 6px;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+        /* Button hover effect */
+        .login-card button:hover {
+            background-color: #005f73;
+            transform: translateY(-2px);
+        }
+
+    /* Headings */
+    .login-card h1 {
+        color: #074046;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    /* Optional: small text / links */
+    .login-card p {
+        color: #555;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 20px 15px;
+    }
+
+        .login-card h1 {
+            font-size: 1.5rem;
+        }
+}
+
+h1{
+    color: black;
+}
+p{
+    color: black;
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #b8e3e9 0%, #4f7c82 100%);
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+header
+/* ---------------- Navbar Styling ---------------- */
+.navbar {
+    background-color: #0B2E33;
+    padding: 0.9rem 1.5rem;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1); /* subtle shadow */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+    .navbar-brand:hover {
+        color: #ffd700 !important;
+    }
+
+.navbar-nav .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    margin-left: 1.5rem;
+    transition: color 0.3s, transform 0.2s;
+}
+
+    .navbar-nav .nav-link:hover {
+        color: #ffd700 !important;
+        transform: translateY(-2px); /* subtle lift on hover */
+    }
+
+/* Navbar toggler for mobile */
+.navbar .navbar-toggler {
+    border-color: rgba(255,255,255,0.5);
+}
+
+.navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255, 255, 255, 1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+/* ---------------- Footer Styling ---------------- */
+.footer {
+    background-color: #0B2E33; /* dark teal */
+    color: #fff;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    box-shadow: 0 -3px 6px rgba(0,0,0,0.1); /* subtle top shadow */
+}
+
+    .footer .footer-text {
+        color: #ffd700; /* gold text */
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+    }
+
+    .footer a {
+        color: #ffffff; /* white link */
+        text-decoration: none;
+        font-weight: 500;
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+        transition: color 0.3s, transform 0.2s;
+    }
+
+        .footer a:hover {
+            color: #ffd700; /* gold on hover */
+            text-decoration: underline;
+            transform: translateY(-2px);
+        }
+
+/* Optional: make footer sticky at bottom if content is short */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; /* fill remaining space */
+}
+
