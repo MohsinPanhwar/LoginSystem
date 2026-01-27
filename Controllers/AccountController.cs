@@ -1,52 +1,74 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using LoginSystem.Models;
-using System.Linq;
-using Microsoft.AspNetCore.Http;
 
-namespace LoginSystem.Controllers
+public class AccountController : Controller
 {
-    public class AccountController : Controller
+    private readonly AuthService _authService;
+
+    public AccountController(AuthService authService)
     {
-        private readonly AppDbContext _context;
+        _authService = authService;
+    }
 
-        public AccountController(AppDbContext context)
+    [HttpGet]
+    public IActionResult Login()
+    {
+        return View(new LoginViewModel());
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Login(LoginViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var token = await _authService.LoginAsync(model.Email, model.Password);
+        if (token == null)
         {
-            _context = context;
-        }
-
-        [HttpGet]
-        public IActionResult Login()
-        {
-
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult Login(LoginViewModel model)
-        {
-            if (!ModelState.IsValid)
-                return View(model);
-
-            var user = _context.Users
-                .FirstOrDefault(u => u.Email == model.Email
-                                  && u.Password == model.Password);
-
-            if (user != null)
-            {
-                // ✅ Store login in session
-                HttpContext.Session.SetString("User", user.Email);
-
-                return RedirectToAction("Index", "Home");
-            }
-
-            ViewBag.Error = "Invalid email or password";
+            ViewBag.Error = "Invalid credentials";
             return View(model);
         }
 
-        public IActionResult Logout()
+        // Store JWT in session
+        HttpContext.Session.SetString("JWT", token);
+
+        // Store user email in session (for HomeController to check)
+        HttpContext.Session.SetString("User", model.Email);
+
+        return RedirectToAction("Index", "Home");  // ✅ CHANGED
+    }
+
+    [HttpGet]
+    public IActionResult Logout()
+    {
+        HttpContext.Session.Remove("JWT");
+        return RedirectToAction("Login");
+    }
+    [HttpGet]
+    public IActionResult Register()
+    {
+        return View(new RegisterViewModel());
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Register(RegisterViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        try
         {
-            HttpContext.Session.Clear();
+            await _authService.RegisterAsync(model.Name, model.Email, model.Password);
+            TempData["Success"] = "Registration successful! You can login now.";
             return RedirectToAction("Login");
         }
+        catch (Exception ex)
+        {
+            ViewBag.Error = ex.Message;
+            return View(model);
+        }
     }
+
+
 }
+

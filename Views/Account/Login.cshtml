@@ -1,11 +1,11 @@
-﻿@{
-    Layout = "_LoginLayout"; // use the login layout
+﻿@model LoginSystem.Models.LoginViewModel
+@{
+    Layout = "_LoginLayout";
 }
 
 <div class="card login-card p-4 shadow">
     <h1 class="text-center mb-3">Login</h1>
 
-    <!-- Error message -->
     @if (ViewBag.Error != null)
     {
         <div class="alert alert-danger" role="alert">
@@ -15,17 +15,22 @@
 
     <form asp-action="Login" method="post">
         <div class="form-floating mb-3">
-            <input type="email" class="form-control @(ViewBag.Error != null ? "is-invalid" : "")" 
-                   id="email" name="Email" placeholder=" " value="@Model?.Email" required />
-            <label for="email">Email</label>
+            <input asp-for="Email" type="email" class="form-control @(ViewBag.Error != null ? "is-invalid" : "")" 
+                   placeholder=" " required />
+            <label asp-for="Email"></label>
         </div>
 
         <div class="form-floating mb-3">
-            <input type="password" class="form-control @(ViewBag.Error != null ? "is-invalid" : "")" 
-                   id="password" name="Password" placeholder=" " required />
-            <label for="password">Password</label>
+            <input asp-for="Password" type="password" class="form-control @(ViewBag.Error != null ? "is-invalid" : "")" 
+                   placeholder=" " required />
+            <label asp-for="Password"></label>
         </div>
 
         <button type="submit" class="btn btn-primary w-100">Login</button>
+        <div class="text-center mt-3">
+            <a asp-action="Register" asp-controller="Account">Don't have an account? Register</a>
+        </div>
+
     </form>
+
 </div>
